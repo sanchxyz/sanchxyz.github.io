@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MousePark — Full Stack & Cloud Developer</title>
+  <meta name="description"
+    content="Desarrollador Full Stack y Cloud. Construyo productos digitales precisos donde la infraestructura se encuentra con el diseño." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- Fondo animado con caracteres desenfocado -->
+  <canvas id="bgChars" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="orb" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+
+  <header class="header">
+    <a class="logo" href="#" data-nav="home" aria-label="Inicio">
+      <span class="logo__mark"></span>
+      <span class="logo__text">SVNCHXZ</span>
+    </a>
+
+    <nav class="pill-nav" aria-label="Navegación principal">
+      <div class="pill-nav__indicator" aria-hidden="true"></div>
+      <button class="pill-nav__btn is-active" data-nav="home">Inicio</button>
+      <button class="pill-nav__btn" data-nav="work">Proyectos</button>
+      <button class="pill-nav__btn" data-nav="stack">Stack</button>
+      <button class="pill-nav__btn" data-nav="contact">Contacto</button>
+    </nav>
+
+    <a class="header__cta" href="#" data-nav="contact">
+      <span class="dot"></span> Disponible
+    </a>
+  </header>
+
+  <!-- Meta superior: descripción + estadística -->
+  <div class="upper-meta">
+    <p class="upper-meta__left" aria-hidden="true"></p>
+    <p class="upper-meta__right" aria-hidden="true"></p>
+  </div>
+
+  <main class="viewport">
+    <!-- HOME -->
+    <section class="view is-active" data-view="home" aria-label="Inicio">
+      <div class="hero">
+        <h1 class="hero__title">
+          <span class="t-white">Sistemas</span><br>
+          <span class="t-white">claros para</span><br>
+          <span class="t-gradient">ideas complejas.</span>
+        </h1>
+
+        <div class="hero__eyebrow">
+          <span class="eyebrow__line"></span>
+          <span>FULL STACK &nbsp;·&nbsp; CLOUD DEVELOPMENT &nbsp;·&nbsp; DISEÑO GRÁFICO</span>
+        </div>
+
+        <p class="hero__desc">
+          Soy desarrollador Full Stack con formación técnica en desarrollo en la nube y base en diseño gráfico.
+          Trabajo entre código, infraestructura y forma visual.
+        </p>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary" data-nav="work">
+            Ver proyectos seleccionados
+            <span class="btn__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.1501 12L4.74988 12" stroke="#000000" stroke-width="1.5" stroke-linecap="square"></path>
+                <path d="M13.7001 5.97541L19.7501 11.9994L13.7001 18.0244" stroke="#000000" stroke-width="1.5"
+                  stroke-linecap="square"></path>
+              </svg>
+            </span>
+          </button>
+          <button class="btn btn--ghost" id="copyEmailBtn">
+            <span class="btn__mono">copiar email</span>
+            <span class="btn__sep">/</span>
+            <span id="copyFeedback">sanchezwj8@gmail.com</span>
+          </button>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__num">02</span>
+            <span class="stat__label">proyectos<br>en producción</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">3×</span>
+            <span class="stat__label">capas: front<br>back & cloud</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">∞</span>
+            <span class="stat__label">obsesión por<br>el detalle</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-card" aria-hidden="true">
+        <div class="side-card__head">
+          <span class="mono">STACK ACTUAL</span>
+          <span class="live"><i></i> en uso</span>
+        </div>
+        <ul class="side-card__list">
+          <li><span>TypeScript</span><span class="dim">React / Next</span></li>
+          <li><span>Node.js</span><span class="dim">Python</span></li>
+          <li><span>AWS</span><span class="dim">Docker · CI/CD</span></li>
+          <li><span>Figma</span><span class="dim">Brand & UI</span></li>
+        </ul>
+        <div class="side-card__foot mono">01 — 04 &nbsp; / &nbsp; minimal system</div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="view" data-view="work" aria-label="Proyectos">
+      <div class="work__header">
+        <p class="mono label">/ TRABAJO SELECCIONADO — 02</p>
+        <p class="work__intro">Dos piezas que resumen mi rango: infraestructura que no se ve y superficies que
+          comunican. Clic para explorar.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project" data-project="01">
+          <div class="project__top">
+            <span class="mono">01 — 02</span>
+            <span class="project__tag">Cloud · Full Stack</span>
+          </div>
+          <h2 class="project__title">Nebula Console</h2>
+          <p class="project__desc">Panel de operación serverless para gestionar flujos de datos y despliegues.
+            Arquitectura AWS, colas, y dashboard en tiempo real. Pensado para operar sin fricción.</p>
+          <ul class="project__meta mono">
+            <li>Next.js</li>
+            <li>AWS Lambda</li>
+            <li>DynamoDB</li>
+            <li>Terraform</li>
+          </ul>
+          <div class="project__actions">
+            <a class="link" href="#" target="_blank" rel="noopener">Ver caso →</a>
+            <a class="link link--dim" href="#" target="_blank" rel="noopener">Repositorio ↗</a>
+          </div>
+          <div class="project__glow"></div>
+        </article>
+
+        <article class="project" data-project="02">
+          <div class="project__top">
+            <span class="mono">02 — 02</span>
+            <span class="project__tag">Identidad · UI</span>
+          </div>
+          <h2 class="project__title">Forma Studio</h2>
+          <p class="project__desc">Sistema visual completo para estudio creativo: identidad, web editorial y librería de
+            componentes. Tipografía como estructura, grilla como ritmo.</p>
+          <ul class="project__meta mono">
+            <li>Figma</li>
+            <li>Design System</li>
+            <li>Astro</li>
+            <li>Motion</li>
+          </ul>
+          <div class="project__actions">
+            <a class="link" href="#" target="_blank" rel="noopener">Ver caso →</a>
+            <a class="link link--dim" href="#" target="_blank" rel="noopener">Live site ↗</a>
+          </div>
+          <div class="project__glow project__glow--violet"></div>
+        </article>
+      </div>
+
+      <p class="work__footnote mono">¿Tienes un tercer proyecto en mente? <a href="#" data-nav="contact">Hablemos</a> —
+        una pantalla es suficiente para empezar.</p>
+    </section>
+
+    <!-- STACK -->
+    <section class="view" data-view="stack" aria-label="Stack">
+      <div class="stack-grid">
+        <div class="stack-intro">
+          <p class="mono label">/ CAPACIDADES</p>
+          <h2 class="stack-title">Tres disciplinas,<br>un mismo rigor.</h2>
+          <p class="stack-desc">Full Stack para construir. Cloud para escalar. Diseño para hacer legible lo complejo.
+            Sin jerga innecesaria.</p>
+        </div>
+
+        <div class="stack-col">
+          <h3><span>01</span> Desarrollo</h3>
+          <ul>
+            <li>React · Next.js · TypeScript</li>
+            <li>Node.js · Express · Python</li>
+            <li>PostgreSQL · MongoDB</li>
+            <li>REST · WebSockets</li>
+          </ul>
+          <p class="dim">Interfaces rápidas, APIs claras, código que otro humano puede mantener.</p>
+        </div>
+
+        <div class="stack-col">
+          <h3><span>02</span> Nube</h3>
+          <ul>
+            <li>AWS Certified · Desarrollo en la Nube</li>
+            <li>Lambda · EC2 · S3 · RDS</li>
+            <li>Docker · CI/CD · IaC</li>
+            <li>Observabilidad & Cost control</li>
+          </ul>
+          <p class="dim">Infraestructura como código, no como misterio. Despliegues reproducibles.</p>
+        </div>
+
+        <div class="stack-col">
+          <h3><span>03</span> Diseño</h3>
+          <ul>
+            <li>Identidad visual · Branding</li>
+            <li>Diseño UI & sistemas</li>
+            <li>Figma · Illustrator · Motion</li>
+            <li>Tipografía & retícula</li>
+          </ul>
+          <p class="dim">El diseño no es decoración. Es estructura para que el mensaje respire.</p>
+        </div>
+      </div>
+      <div class="stack-bar mono">
+        <span>principio: menos, pero mejor — dieter rams</span>
+        <span>2026 · disponible para freelance & equipo producto</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="view" data-view="contact" aria-label="Contacto">
+      <div class="contact">
+        <div class="contact__left">
+          <p class="mono label">/ CONTACTO</p>
+          <h2 class="contact__title">Hagamos que<br>encaje.</h2>
+          <p class="contact__desc">¿Producto nuevo, migración a la nube o una identidad que necesita sistema? Respuesta
+            en &lt;24h. Sin formularios eternos.</p>
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="mailto:sanchezwj8@gmail.com">sanchezwj8@gmail.com →</a>
+            <button class="btn btn--ghost" id="copyEmailBtn2">copiar email</button>
+          </div>
+          <div class="contact__links mono">
+            <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="#" target="_blank" rel="noopener">Behance ↗</a>
+            <span class="dim">CV.pdf ↓</span>
+          </div>
+        </div>
+        <div class="contact__right">
+          <div class="contact-card">
+            <div class="contact-card__head mono">
+              <span>DISPONIBILIDAD</span>
+              <span class="live"><i></i> abierto a propuestas</span>
+            </div>
+            <div class="contact-card__body">
+              <p class="big">Remoto<br>y presencial<br><span>— base flexible</span></p>
+              <div class="contact-card__grid mono">
+                <div><span class="dim">Respuesta</span><br>&lt; 24h</div>
+                <div><span class="dim">Zona horaria</span><br>GMT-6</div>
+                <div><span class="dim">Idiomas</span><br>ES · EN</div>
+                <div><span class="dim">Modalidad</span><br>Freelance</div>
+              </div>
+            </div>
+            <div class="contact-card__foot mono">actualizado — ago 2026 · mousepark</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© 2026 MousePark · Hecho con precisión y café</span>
+    <span class="footer__right">sin scroll · sin ruido · solo lo esencial</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>
