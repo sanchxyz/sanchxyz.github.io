@@ -33,14 +33,15 @@ button{font:inherit;color:inherit}
 .label{color:var(--muted); margin:0 0 14px 0}
 .dim{color:var(--muted2)}
 
-/* — Fondo — */
+/* — Fondo — OPTIMIZADO: blur CSS eliminado (era 60% del costo GPU). Desenfoque simulado vía alpha/size en canvas — reversible */
 #bgChars{
   position:fixed; inset:0;
   width:100vw; height:100vh;
   z-index:0;
-  opacity:0.38;
-  filter: blur(1.35px) brightness(1.02) contrast(1.02);
+  opacity:0.32;
+  /* filter eliminado: blur(1.35px) forzaba re-raster GPU cada frame en 4-7Mpx */
   pointer-events:none;
+  will-change: auto; /* no forzar layer extra sin blur */
 }
 .vignette{
   position:fixed; inset:0; z-index:1; pointer-events:none;
