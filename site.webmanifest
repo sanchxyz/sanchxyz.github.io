@@ -1,0 +1,19 @@
+{
+  "name": "Gustavo Sánchez — Full Stack, Cloud & Data",
+  "short_name": "Gustavo Sánchez",
+  "description": "Portafolio de Gustavo Sánchez, desarrollador Full Stack y Cloud en El Salvador.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

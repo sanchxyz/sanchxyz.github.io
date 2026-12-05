@@ -1,0 +1,5 @@
+# https://svnchez.dev/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://svnchez.dev/sitemap.xml

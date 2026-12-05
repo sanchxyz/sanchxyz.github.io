@@ -1,0 +1,40 @@
+# Gustavo Sánchez — Full Stack & Cloud Developer
+
+> Portafolio personal de Gustavo Sánchez (sanchxyz), desarrollador Full Stack y Cloud, analista de datos certificado y diseñador digital con base en El Salvador. Construye productos digitales donde la infraestructura se encuentra con el diseño.
+
+Sitio: https://svnchez.dev/
+Contacto: hola@svnchez.dev
+Idiomas: español e inglés
+Zona horaria: GMT-6
+
+## Sobre Gustavo Sánchez
+
+Desarrollador Full Stack y analista de datos con formación en cloud y diseño digital. Trabaja en aplicaciones web, infraestructura, sistemas de información y visualización de datos. Su enfoque combina desarrollo, datos y diseño para entregar sistemas completos, mantenibles y bien comunicados.
+
+Certificaciones y formación:
+- Analista de datos certificado por Certiport.
+- Global Data Privacy Fundamentals (privacidad de la información).
+
+## Proyectos
+
+- [Fórmula Sivar](https://formulasivar.com/): comunidad de Fórmula 1 más grande de El Salvador. Diseño digital, landing de la comunidad y sistema de gestión de eventos con desarrollo web, despliegue cloud con contenedores y Nginx, backend en Python, bases de datos y CI/CD.
+- [Facturaciones Digital](https://facturaciones.digital/): solución de gestión empresarial y facturación electrónica para El Salvador, basada en ERPNext y desplegada en la nube. Entornos aislados por cliente, backups automáticos, cifrado y recuperación.
+- Analista de Datos: limpieza, normalización y documentación de datos; métricas y dashboards con Python, SQL, Excel, Power BI y Looker Studio.
+
+## Stack
+
+- Desarrollo: HTML, CSS, JavaScript, Python, SQL, ERPNext, Docker, Nginx, CI/CD, entornos aislados, backups y cifrado.
+- Datos: Excel, Power BI, Google Sheets, Looker Studio.
+- Diseño digital: identidad visual, branding, contenido audiovisual, Photoshop, Illustrator, GIMP, composición, color y tipografía.
+
+## Contacto y perfiles
+
+- Email: hola@svnchez.dev
+- GitHub: https://github.com/sanchxyz
+- Instagram: https://www.instagram.com/sanch_xyz/
+- Disponibilidad: freelance y equipos de producto, remoto o presencial.
+
+## Optional
+
+- [Sitemap](https://svnchez.dev/sitemap.xml)
+- [Robots](https://svnchez.dev/robots.txt)
