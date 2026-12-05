@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full Stack & Cloud Developer</title>
+  <meta name="description"
+    content="Desarrollador Full Stack y Cloud. Construyo productos digitales precisos donde la infraestructura se encuentra con el diseño." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300&family=Roboto+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=20261204c" />
+</head>
+
+<body>
+  <!-- Fondo animado con caracteres desenfocado -->
+  <canvas id="bgChars" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="orb" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+
+  <header class="header">
+    <a class="logo" href="#" data-nav="home" aria-label="Inicio">
+      <span class="logo__mark"></span>
+    </a>
+
+    <nav class="pill-nav" aria-label="Navegación principal">
+      <div class="pill-nav__indicator" aria-hidden="true"></div>
+      <button class="pill-nav__btn is-active" data-nav="home">Inicio</button>
+      <button class="pill-nav__btn" data-nav="work">Proyectos</button>
+      <button class="pill-nav__btn" data-nav="stack">Stack</button>
+      <button class="pill-nav__btn" data-nav="contact">Contacto</button>
+    </nav>
+  </header>
+
+  <main class="viewport">
+    <!-- HOME -->
+    <section class="view is-active" data-view="home" aria-label="Inicio">
+      <div class="hero">
+        <h1 class="hero__title">
+          <span class="t-white">FULL STACK</span><br>
+          <span class="t-white">DATA ANALYST</span><br>
+          <span class="t-gradient">CLOUD &amp; DESIGN</span>
+        </h1>
+
+        <div class="hero__eyebrow">
+          <span class="eyebrow__line"></span>
+          <span>Gustavo &nbsp;·&nbsp; Sánchez </span>
+        </div>
+
+        <p class="hero__desc">
+          Trabajo como desarrollador Full Stack y analista de datos certificado, con formación en cloud y
+          diseño digital. Experiencia en aplicaciones web, infraestructura y sistemas de información.
+        </p>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary" data-nav="work">
+            <span>Ver proyectos</span>
+            <span class="btn__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.1501 12L4.74988 12" stroke="#000000" stroke-width="1.5" stroke-linecap="square"></path>
+                <path d="M13.7001 5.97541L19.7501 11.9994L13.7001 18.0244" stroke="#000000" stroke-width="1.5"
+                  stroke-linecap="square"></path>
+              </svg>
+            </span>
+          </button>
+          <a class="btn btn--ghost" href="https://github.com/sanchxyz" target="_blank" rel="noopener">
+            <span>Ver GitHub</span>
+            <span class="btn__icon btn__icon--ghost" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__num">02</span>
+            <span class="stat__label">proyectos<br>en producción</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">3×</span>
+            <span class="stat__label">desarrollo,<br>datos &amp; diseño</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">∞</span>
+            <span class="stat__label">ganas de<br>aprender</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GEOMÉTRICO: constelación libre, sin caja ni textos — ocupa más espacio -->
+      <div class="hero-geometric hero-geometric--free" id="heroGeometric" data-mode="nodes" aria-hidden="true">
+        <div class="hero-geometric__stage" id="geoStage">
+          <canvas id="geoCanvas" width="560" height="560" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="view" data-view="work" aria-label="Proyectos">
+      <div class="work__header">
+        <p class="mono label">/ PROYECTOS - 3</p>
+      </div>
+
+      <div class="projects">
+        <article class="project" data-project="01">
+          <div class="project__top">
+            <span class="mono">01 — 03</span>
+            <span class="project__tag">Comunidad</span>
+          </div>
+          <h2 class="project__title">Fórmula Sivar</h2>
+          <p class="project__desc" id="fs-desc">Fórmula Sivar es la comunidad de Fórmula 1 más grande de El Salvador,
+            creada por Gracia Berganza y Andrés Santeliz. Organiza eventos multitudinarios, rifas y viajes para sus
+            seguidores. Me incorporé como Diseñador Digital. Después desarrollé la landing de la comunidad y, más
+            adelante, un sistema de gestión de eventos: una herramienta de complejidad media que integra desarrollo
+            web, despliegue cloud con contenedores y Nginx, backend en Python, administración de bases de datos e
+            implementación de un sistema de CI/CD.</p>
+          <button type="button" class="project__more" aria-expanded="false" aria-controls="fs-desc"
+            aria-label="Ver texto completo" title="Ver texto completo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <g stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="19 8.5 12 15.5 5 8.5"></polyline>
+              </g>
+            </svg>
+          </button>
+          <ul class="project__meta mono">
+            <li>Diseñador</li>
+            <li>Landing</li>
+            <li>Gestión de eventos</li>
+          </ul>
+          <div class="project__actions">
+            <a class="link link--dim" href="https://formulasivar.com" target="_blank" rel="noopener">formulasivar.com ↗</a>
+          </div>
+          <div class="project__glow"></div>
+        </article>
+
+        <article class="project" data-project="02">
+          <div class="project__top">
+            <span class="mono">02 — 03</span>
+            <span class="project__tag">SaaS</span>
+          </div>
+          <h2 class="project__title">Facturaciones Digital</h2>
+          <p class="project__desc" id="fd-desc">Facturaciones Digital es un proyecto personal desarrollado con el
+            apoyo de un contador profesional: una solución completa y segura de gestión empresarial y facturación
+            electrónica en El Salvador. Está basado en ERPNext y desplegado en la nube, con un entorno aislado y propio
+            para cada cliente. Es una herramienta de alta complejidad: seguridad por diseño, lógica automatizada por
+            cliente, recuperación instantánea, backups automáticos, cifrado y el reto de adaptar el ERP a la
+            facturación.</p>
+          <button type="button" class="project__more" aria-expanded="false" aria-controls="fd-desc"
+            aria-label="Ver texto completo" title="Ver texto completo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <g stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="19 8.5 12 15.5 5 8.5"></polyline>
+              </g>
+            </svg>
+          </button>
+          <ul class="project__meta mono">
+            <li>ERP</li>
+            <li>Facturación</li>
+            <li>El Salvador</li>
+          </ul>
+          <div class="project__actions">
+            <a class="link link--dim" href="https://facturaciones.digital" target="_blank" rel="noopener">facturaciones.digital ↗</a>
+          </div>
+          <div class="project__glow project__glow--violet"></div>
+        </article>
+
+        <article class="project" data-project="03">
+          <div class="project__top">
+            <span class="mono">03 — 03</span>
+            <span class="project__tag">Data · Analytics</span>
+          </div>
+          <h2 class="project__title">Analista de Datos</h2>
+          <p class="project__desc" id="ad-desc">Analista de datos certificado internacionalmente por Certiport, con
+            formación complementaria en privacidad de la información (Global Data Privacy Fundamentals). Capturo y
+            potabilizo datos de distintas fuentes: los limpio, normalizo y documento para que sean confiables antes de
+            analizarlos. Traduzco preguntas de Business Intelligence en métricas y consultas concretas; proceso los
+            datos con Python, SQL y Excel, y presento los resultados en dashboards de Power BI o Looker Studio. Me
+            importa el dato desde su origen hasta la decisión: trazabilidad, contexto y tratamiento responsable de la
+            información.</p>
+          <button type="button" class="project__more" aria-expanded="false" aria-controls="ad-desc"
+            aria-label="Ver texto completo" title="Ver texto completo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <g stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="19 8.5 12 15.5 5 8.5"></polyline>
+              </g>
+            </svg>
+          </button>
+          <ul class="project__meta mono">
+            <li>Excel</li>
+            <li>Power BI</li>
+            <li>Looker Studio</li>
+          </ul>
+          <div class="project__actions">
+            <button type="button" class="project__cta" data-placeholder="analisis" title="Próximamente">Ver análisis
+              <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="project__glow"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="view" data-view="stack" aria-label="Stack">
+      <div class="stack-grid">
+        <div class="stack-col">
+          <h3><span>01</span> Desarrollo</h3>
+          <ul>
+            <li>HTML · CSS · JavaScript</li>
+            <li>Python · SQL · ERPNext</li>
+            <li>Docker · Nginx · CI/CD</li>
+            <li>Entornos aislados · backups · cifrado</li>
+          </ul>
+          <p class="dim">Interfaces, backend y despliegue: sistemas completos que otro humano puede mantener.</p>
+        </div>
+
+        <div class="stack-col">
+          <h3><span>02</span> Datos</h3>
+          <ul>
+            <li>Excel</li>
+            <li>Power BI</li>
+            <li>Google Sheets</li>
+            <li>Looker Studio</li>
+          </ul>
+          <p class="dim">Datos limpios, métricas claras y dashboards que se entienden.</p>
+        </div>
+
+        <div class="stack-col">
+          <h3><span>03</span> Diseño Digital</h3>
+          <ul>
+            <li>Identidad visual &amp; branding</li>
+            <li>Contenido audiovisual para redes sociales</li>
+            <li>Photoshop · Illustrator · GIMP</li>
+            <li>Composición · color · tipografía</li>
+          </ul>
+          <p class="dim">Del criterio visual a la pieza final: identidades y contenido que comunican.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="view" data-view="contact" aria-label="Contacto">
+      <div class="contact">
+        <div class="contact__left">
+          <p class="mono label">/ CONTACTO</p>
+          <h2 class="contact__title">Hagamos que<br>encaje.</h2>
+          <p class="contact__desc">¿Producto nuevo, migración a la nube o una identidad que necesita sistema? Respuesta
+            en &lt;24h. Sin formularios eternos.</p>
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="mailto:hola@svnchez.dev">hola@svnchez.dev →</a>
+            <button class="btn btn--ghost" id="copyEmailBtn2">copiar email</button>
+          </div>
+          <div class="contact__links mono">
+            <a href="https://github.com/sanchxyz" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.instagram.com/sanch_xyz/" target="_blank" rel="noopener">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="contact__right">
+          <div class="contact-card">
+            <div class="contact-card__head mono">
+              <span>DISPONIBILIDAD</span>
+              <span class="live"><i></i> abierto a propuestas</span>
+            </div>
+            <div class="contact-card__body">
+              <p class="big">Remoto<br>y presencial<br><span>— base flexible</span></p>
+              <div class="contact-card__grid mono">
+                <div><span class="dim">Respuesta</span><br>&lt; 24h</div>
+                <div><span class="dim">Zona horaria</span><br>GMT-6</div>
+                <div><span class="dim">Idiomas</span><br>ES · EN</div>
+                <div><span class="dim">Modalidad</span><br>Freelance</div>
+              </div>
+            </div>
+            <div class="contact-card__foot mono">actualizado — ago 2026</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="scroll-fade scroll-fade--top" aria-hidden="true"></div>
+  <div class="scroll-fade scroll-fade--bottom" aria-hidden="true"></div>
+
+  <footer class="footer mono">
+    <span>© 2026 AS</span>
+  </footer>
+
+  <script src="./app.js?v=20261204a"></script>
+</body>
+
+</html>
