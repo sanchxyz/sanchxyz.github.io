@@ -19,12 +19,12 @@ Certificaciones y formación:
 
 - [Fórmula Sivar](https://formulasivar.com/): comunidad de Fórmula 1 más grande de El Salvador. Diseño digital, landing de la comunidad y sistema de gestión de eventos con desarrollo web, despliegue cloud con contenedores y Nginx, backend en Python, bases de datos y CI/CD.
 - [Facturaciones Digital](https://facturaciones.digital/): solución de gestión empresarial y facturación electrónica para El Salvador, basada en ERPNext y desplegada en la nube. Entornos aislados por cliente, backups automáticos, cifrado y recuperación.
-- Analista de Datos: limpieza, normalización y documentación de datos; métricas y dashboards con Python, SQL, Excel, Power BI y Looker Studio.
+- Analista de Datos: limpieza, normalización y documentación de datos; métricas y dashboards con Python, SQL, Excel, Power BI y Data Studio.
 
 ## Stack
 
 - Desarrollo: HTML, CSS, JavaScript, Python, SQL, ERPNext, Docker, Nginx, CI/CD, entornos aislados, backups y cifrado.
-- Datos: Excel, Power BI, Google Sheets, Looker Studio.
+- Datos: Excel, Power BI, Google Sheets, Data Studio.
 - Diseño digital: identidad visual, branding, contenido audiovisual, Photoshop, Illustrator, GIMP, composición, color y tipografía.
 
 ## Contacto y perfiles

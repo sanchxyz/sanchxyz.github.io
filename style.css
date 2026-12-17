@@ -325,7 +325,7 @@ button{font:inherit;color:inherit}
 .project.is-expanded .project__more svg{transform: rotate(180deg)}
 .project__meta{list-style:none; display:flex; gap:7px; flex-wrap:wrap; margin:14px 0 0; padding:0}
 .project__meta li{padding:6px 9px; border-radius:999px; background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); color:#d0d8e0; font-size:10.5px}
-.project__actions{display:flex; gap:16px; margin-top:auto; padding-top:18px; align-items:center; min-height:52px}
+.project__actions{display:flex; gap:12px; margin-top:auto; padding-top:18px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; min-height:52px}
 .project__cta{
   display:inline-flex; align-items:center; gap:8px;
   padding:7px 12px; border-radius:999px;
@@ -336,6 +336,38 @@ button{font:inherit;color:inherit}
 }
 .project__cta:hover{background:rgba(255,255,255,0.10); border-color:rgba(255,255,255,0.28)}
 .project__cta span{color:var(--muted); font-size:13px}
+.project__certs{
+  display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:flex-start; gap:12px;
+  margin:0 0 0 auto; max-height:140px; opacity:1; overflow:hidden;
+  transition: max-height 360ms cubic-bezier(0.22,1,0.36,1), opacity 220ms ease, margin-top 360ms cubic-bezier(0.22,1,0.36,1), visibility 0s linear;
+}
+.project.is-expanded .project__certs{
+  max-height:0; opacity:0; margin-top:0; visibility:hidden; pointer-events:none;
+  transition: max-height 360ms cubic-bezier(0.22,1,0.36,1), opacity 160ms ease, margin-top 360ms cubic-bezier(0.22,1,0.36,1), visibility 0s linear 360ms;
+}
+.cert{
+  width:70px; flex:none;
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  padding:0; background:transparent; color:#e8ecef;
+  border:0; border-radius:0;
+  transition: transform 180ms, opacity 180ms;
+}
+.cert:hover{transform:translateY(-2px)}
+.cert__badge{
+  display:block; width:100%; margin-top:1px;
+  font-family:"Roboto Mono", ui-monospace, monospace;
+  font-size:8px; line-height:1; letter-spacing:0.05em; text-transform:uppercase;
+  font-weight:500; color:#ffffff; text-align:center; white-space:nowrap;
+}
+.cert__qr{width:100%; height:auto; aspect-ratio:1; display:block; border-radius:0; background:transparent}
+.cert__name{
+  display:block; width:100%;
+  font-family:"Roboto Mono", ui-monospace, monospace;
+  font-size:10px; line-height:1.25; letter-spacing:0.02em; text-transform:uppercase;
+  font-weight:500; color:#FFD43B; text-align:center; white-space:normal;
+  transition: color 180ms;
+}
+.cert:hover .cert__name{color:#FFE066}
 .link{font-size:13px; font-weight:600; letter-spacing:-0.015em; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:2px; transition: border-color 180ms, color 180ms}
 .link:hover{border-color:#fff}
 .link--dim{color:var(--muted); border-color: transparent; font-weight:500}
@@ -400,6 +432,50 @@ button{font:inherit;color:inherit}
 .contact-card__grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; padding-top:16px; border-top:1px solid rgba(0,0,0,0.08); font-size:11px}
 .contact-card__grid .dim{color:#6b7580; text-transform:uppercase; letter-spacing:0.08em; font-size:10px}
 .contact-card__foot{padding:12px 16px; border-top:1px solid rgba(0,0,0,0.08); color:#7d868f; text-align:center; background:#f7f8f9; font-size:10px}
+
+/* — DETAIL PAGE — */
+.page-detail .pill-nav__btn{display:inline-flex; align-items:center; text-decoration:none}
+.page-detail .pill-nav__btn.is-active{background:#fff; color:#000; box-shadow:0 2px 12px rgba(0,0,0,0.18)}
+.detail{
+  position:fixed; inset:0; z-index:5;
+  width:min(calc(100vw - 32px), var(--max));
+  margin:0 auto;
+  padding:clamp(108px, 14vh, 132px) 0 56px;
+  display:flex; flex-direction:column; gap:28px;
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
+}
+.detail::-webkit-scrollbar{display:none}
+.detail__head{display:flex; flex-direction:column; align-items:flex-start; gap:14px}
+.detail__head .label{margin:0}
+.detail__title{
+  margin:0; font-size:clamp(46px, 7vw, 86px);
+  line-height:0.92; letter-spacing:-0.05em; font-weight:500; color:#fff;
+}
+.detail__title .t-gradient{
+  background: linear-gradient(90deg, #FFFFFF 0%, #E8E8E8 28%, #B8B8B8 62%, #8E8E8E 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.detail__back{
+  color:var(--muted); border-bottom:1px solid transparent; padding-bottom:2px;
+  transition: color 180ms, border-color 180ms;
+}
+.detail__back:hover{color:#fff; border-color:rgba(255,255,255,0.18)}
+.detail__panel{
+  position:relative; flex:1; min-height:220px; overflow:hidden;
+  display:flex; align-items:flex-start; justify-content:flex-start;
+  padding:22px;
+  background:linear-gradient(180deg, rgba(14,14,14,0.52), rgba(14,14,14,0.26));
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:var(--radius-card);
+  backdrop-filter:blur(16px);
+  box-shadow:0 18px 50px rgba(0,0,0,0.32);
+}
+.detail__panel::after{
+  content:""; position:absolute; inset:auto -20% -40% -20%; height:55%;
+  background:radial-gradient(ellipse 60% 80% at 50% 0%, rgba(255,255,255,0.08), transparent 70%);
+  filter:blur(16px); pointer-events:none;
+}
+.detail__placeholder{margin:0; color:var(--muted2)}
 
 /* — Footer — */
 .footer{
@@ -527,6 +603,9 @@ button{font:inherit;color:inherit}
   .stat__label{font-size:clamp(7.5px, 1.9vw, 9px); line-height:1.25}
   .project{padding:16px}
   .contact__title{font-size:36px}
+  .detail{padding:78px 0 44px; gap:20px}
+  .detail__title{font-size:clamp(42px, 13vw, 56px)}
+  .detail__panel{padding:16px; min-height:180px}
 }
 
 /* — Mobile scroll mode: secciones apiladas, snap suave y blur de borde — */
@@ -589,10 +668,12 @@ button{font:inherit;color:inherit}
 /* — Reduced motion — */
 @media (prefers-reduced-motion: reduce){
   .pill-nav__indicator, .view, .project, .project__cta, .btn,
-  .project__desc, .project__more, .project__more svg{transition:none}
+  .project__desc, .project__more, .project__more svg,
+  .project__certs, .cert, .cert__qr{transition:none}
 }
 
 /* focus */
 .pill-nav__btn:focus-visible, .btn:focus-visible, .project__cta:focus-visible, .project__more:focus-visible, a:focus-visible{
   outline:2px solid #FFFFFF; outline-offset:2px; border-radius:6px;
 }
+.cert:focus-visible{border-radius:6px}
